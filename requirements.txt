@@ -1,0 +1,7 @@
+opencv-python
+ultralytics
+
+# Below only needed if you still want to use the old Streamlit UI (app.py):
+# streamlit
+# requests
+# Pillow
