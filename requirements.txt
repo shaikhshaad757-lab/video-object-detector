@@ -1,7 +1,28 @@
-opencv-python
-ultralytics
+# --- Core app ---
+streamlit>=1.51.0
+streamlit-autorefresh>=1.0.1
 
-# Below only needed if you still want to use the old Streamlit UI (app.py):
-# streamlit
-# requests
-# Pillow
+# --- Detection ---
+ultralytics>=8.3.0
+torch>=2.2.0
+# ByteTrack's assignment step uses `lap`. Pinning it here means it's
+# installed up front instead of ultralytics dynamically pip-installing it
+# on first use (the "Restart runtime..." message you saw).
+lap>=0.5.12
+
+# --- Video I/O / arrays ---
+opencv-python>=4.9.0
+numpy>=2.3.5,<3.0.0
+pillow>=10.0.0
+
+# --- WebRTC pipeline ---
+# av is pinned hard: PyAV bumped its minimum macOS deployment target to 14.0
+# (Sonoma) starting at v16, so on macOS 13 (Ventura) those newer wheels
+# won't install. 15.1.0 is the newest version that (a) still targets macOS
+# 13.0+, (b) satisfies streamlit-webrtc's `av>=15.1.0` requirement, and
+# (c) satisfies aiortc's `av<18.0.0,>=14.0.0` requirement. If you're
+# confirmed on macOS 14 (Sonoma) or newer, you may relax this to
+# `av>=15.1.0` and get newer releases.
+av==15.1.0
+aiortc>=1.14.0,<2.0.0
+streamlit-webrtc==0.77.0
